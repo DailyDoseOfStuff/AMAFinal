@@ -9,7 +9,12 @@ import SwiftUI
 
 struct BulletView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Rectangle()
+            .frame(width: 30, height: 10)
+            .foregroundStyle(.red)
+            .onAppear {
+                print("appeared")
+            }
     }
 }
 
