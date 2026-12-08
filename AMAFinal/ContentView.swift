@@ -29,44 +29,21 @@ struct ContentView: View {
             //positive y down, positive x right
             ForEach(bullets) { bullet in
                 BulletView()
-                    .rotationEffect(Angle(degrees: 90))
+                    .rotationEffect(Angle(radians: bullet.angle))
                     .offset(x: bullet.appeared ? CGFloat(bullet.xChange) : CGFloat(0), y: bullet.appeared ? CGFloat(bullet.yChange) : CGFloat(0) )
                     .onAppear {
-                        withAnimation(.linear(duration: 1)) {
+                        withAnimation(.linear(duration: bullet.time)) {
                             bullet.toggleAppeared()
                         }
                     }
             }
-            
-//            Circle()
-//                .opacity(isFaded ? 0.2 : 1.0)
-//                .animation(.easeInOut(duration: 0.3), value: isFaded)
-//                .onTapGesture {
-//                    isFaded.toggle()
-//                }
-            
-//            BulletView()
-//                .rotationEffect(Angle(degrees: 270.0))
-//                .offset(x: CGFloat(x), y: isFaded ? 0 : CGFloat(y))
-//                .animation(.easeInOut(duration: 1), value: isFaded)
-//                .onAppear {
-//                    isFaded.toggle()
-//                }
-            
-//            BulletView()
-//                .rotationEffect(Angle(degrees: 90.0))
-//                .animation(.linear(duration: 0.2), value: y2)
-//                .offset(x: CGFloat(x2), y: CGFloat(y2))
-//                .onAppear {
-//                    y2 = 200
-//                }
         }
         .onTapGesture { location in
-            var xLocation = location.x
-            var yLocation = location.y
-            var xChange = location.x - 201
-            var yChange = location.y - 389
-            var bullety = Bullet(xChange: xChange, yChange: yChange)
+            let xChange = location.x - 201
+            let yChange = location.y - 389
+            let bullety = Bullet(xChange: xChange, yChange: yChange, speed: 1000)
+            print(bullety.angle)
+            print("h")
             bullets.append(bullety)
         }
     }

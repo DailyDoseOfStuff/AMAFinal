@@ -14,10 +14,16 @@ class Bullet : Identifiable {
     var xChange: Double
     var yChange: Double
     var appeared = false
+    var angle: Double
+    var time: Double
+    var speed: Double
     
-    init(xChange: Double, yChange: Double) {
+    init(xChange: Double, yChange: Double, speed: Double) {
         self.xChange = xChange
         self.yChange = yChange
+        self.speed = speed
+        angle = atan2(yChange, xChange)
+        time = sqrt(pow(xChange, 2) + pow(yChange, 2))/speed
     }
     
     func toggleAppeared (){
